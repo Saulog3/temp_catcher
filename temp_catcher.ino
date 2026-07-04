@@ -7,6 +7,7 @@
 #include "simulador.h"
 #include "servidor.h"
 #include "estatisticas.h"
+#include "sistema.h"
 
 void setup() {
 
@@ -38,6 +39,8 @@ void setup() {
 void loop() {
 
     atualizarSensores();
+
+    iniciarSistema();
 
     calcularEstatisticas();
 
