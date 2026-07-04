@@ -1,7 +1,10 @@
 #ifndef SENSORES_H
 #define SENSORES_H
 
+
 #define NUM_SENSORES 12
+
+#include <Arduino.h>
 
 struct Sensor {
 

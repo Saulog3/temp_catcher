@@ -6,6 +6,7 @@
 #include "sensores.h"
 #include "simulador.h"
 #include "servidor.h"
+#include "estatisticas.h"
 
 void setup() {
 
