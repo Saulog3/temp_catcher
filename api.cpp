@@ -1,16 +1,15 @@
+#include <Arduino.h>
+
 #include "api.h"
 #include "sensores.h"
 #include "estatisticas.h"
 #include "sistema.h"
-#include <Arduino.h>
 
-String gerarJsonSensores() {
 
-    String json;
+String gerarJsonSistema()
+{
 
-    json = "{";
-
-    json += "\"sistema\":{";
+    String json = "{";
 
     json += "\"nome\":\"";
     json += sistema.nome;
@@ -18,11 +17,25 @@ String gerarJsonSensores() {
 
     json += "\"versao\":\"";
     json += sistema.versao;
+    json += "\",";
+
+    json += "\"serial\":\"";
+    json += sistema.numeroSerie;
+    json += "\",";
+
+    json += "\"uptime\":\"";
+    json += obterUptimeFormatado();
     json += "\"";
 
-    json += "},";
+    json += "}";
 
-    json += "\"estatisticas\":{";
+    return json;
+}
+
+String gerarJsonEstatisticas()
+{
+
+    String json = "{";
 
     json += "\"maxima\":";
     json += String(estatisticas.maxima,1);
@@ -35,11 +48,20 @@ String gerarJsonSensores() {
     json += "\"media\":";
     json += String(estatisticas.media,1);
 
-    json += "},";
+    json += "}";
+
+    return json;
+}
+
+String gerarJsonSensores()
+{
+
+    String json = "{";
 
     json += "\"sensores\":[";
 
-    for (int i = 0; i < NUM_SENSORES; i++) {
+    for(int i=0;i<NUM_SENSORES;i++)
+    {
 
         json += "{";
 
@@ -56,7 +78,7 @@ String gerarJsonSensores() {
 
         json += "}";
 
-        if(i < NUM_SENSORES-1)
+        if(i<NUM_SENSORES-1)
             json += ",";
 
     }
@@ -68,3 +90,6 @@ String gerarJsonSensores() {
     return json;
 
 }
+
+
+

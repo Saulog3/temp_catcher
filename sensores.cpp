@@ -1,5 +1,8 @@
 #include <Arduino.h>
 #include "sensores.h"
+#include "api.h"
+#include "paginas.h"
+#include "globais.h"
 
 Sensor sensores[NUM_SENSORES];
 

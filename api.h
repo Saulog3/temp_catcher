@@ -3,6 +3,10 @@
 
 #include <Arduino.h>
 
+String gerarJsonSistema();
+
 String gerarJsonSensores();
+
+String gerarJsonEstatisticas();
 
 #endif
