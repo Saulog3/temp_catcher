@@ -1,107 +1,98 @@
 #include "paginas.h"
+
 #include "sensores.h"
+#include "estatisticas.h"
+#include "sistema.h"
 
-String montarPaginaPrincipal() {
-
+String montarPaginaPrincipal()
+{
     String html;
 
     html += R"rawliteral(
+<!DOCTYPE html>
+<html>
 
-    <!DOCTYPE html>
+<head>
 
-    <html>
+<meta charset="UTF-8">
 
-    <head>
+<title>Temp Catcher</title>
 
-    <meta charset="UTF-8">
+<style>
 
-    <title>Temp Catcher</title>
+body{
+    background:#202124;
+    color:white;
+    font-family:Arial;
+    margin:40px;
+}
 
-    <style>
+h1{
+    color:#4CAF50;
+}
 
-    body{
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:30px;
+}
 
-        background:#202124;
-        color:white;
-        font-family:Arial;
+th{
+    background:#333;
+    padding:10px;
+}
 
-        margin:40px;
+td{
+    padding:10px;
+    border-bottom:1px solid #444;
+}
 
-    }
+.footer{
+    margin-top:30px;
+    color:#999;
+}
 
-    h1{
+</style>
 
-        color:#4CAF50;
+</head>
 
-    }
+<body>
 
-    table{
+<h1>Temp Catcher</h1>
 
-        width:100%;
+<h2>Sensores</h2>
 
-        border-collapse:collapse;
+<table>
 
-    }
+<tr>
 
-    th{
+<th>Sensor</th>
+<th>Temperatura</th>
+<th>Status</th>
 
-        background:#333;
+</tr>
+)rawliteral";
 
-        padding:10px;
+    // ==========================
+    // Tabela de sensores
+    // ==========================
 
-    }
-
-    td{
-
-        padding:10px;
-
-        border-bottom:1px solid #444;
-
-    }
-
-    </style>
-
-    </head>
-
-    <body>
-
-    <h1>Monitor de Temperatura</h1>
-
-    <table>
-
-    <tr>
-
-    <th>Sensor</th>
-
-    <th>Temperatura</th>
-
-    <th>Status</th>
-
-    </tr>
-
-    )rawliteral";
-
-    for(int i=0;i<NUM_SENSORES;i++){
-
+    for (int i = 0; i < NUM_SENSORES; i++)
+    {
         html += "<tr>";
 
         html += "<td>";
-
         html += sensores[i].nome;
-
         html += "</td>";
 
-        html += "<td>";
-
-        html += String(sensores[i].temperatura,1);
-
+        html += "<td id='temp_" + sensores[i].nome + "'>";
+        html += String(sensores[i].temperatura, 1);
         html += " °C";
-
         html += "</td>";
 
-        html += "<td>";
+        html += "<td id='status_" + sensores[i].nome + "'>";
 
-        if(sensores[i].online)
+        if (sensores[i].online)
             html += "🟢 Online";
         else
             html += "🔴 Offline";
@@ -109,20 +100,68 @@ String montarPaginaPrincipal() {
         html += "</td>";
 
         html += "</tr>";
-
     }
 
-        html += R"rawliteral(
+    html += "</table>";
 
-    </table>
+    // ==========================
+    // Estatísticas
+    // ==========================
 
-    </body>
+    html += "<h2>Estatísticas</h2>";
 
-    </html>
+    html += "<table>";
 
-    )rawliteral";
+    html += "<tr>";
+    html += "<td>Máxima</td>";
+    html += "<td id='maxima'>";
+    html += String(estatisticas.maxima,1);
+    html += " °C</td>";
+    html += "</tr>";
 
-        return html;
+    html += "<tr>";
+    html += "<td>Mínima</td>";
+    html += "<td id='minima'>";
+    html += String(estatisticas.minima,1);
+    html += " °C</td>";
+    html += "</tr>";
 
-    }
+    html += "<tr>";
+    html += "<td>Média</td>";
+    html += "<td id='media'>";
+    html += String(estatisticas.media,1);
+    html += " °C</td>";
+    html += "</tr>";
 
+    html += "</table>";
+
+    // ==========================
+    // Sistema
+    // ==========================
+
+    html += "<div class='footer'>";
+
+    html += "Firmware: <span id='versao'>";
+    html += sistema.versao;
+    html += "</span><br>";
+
+    html += "Serial: <span id='serial'>";
+    html += sistema.numeroSerie;
+    html += "</span><br>";
+
+    html += "Uptime: <span id='uptime'>";
+    html += obterUptimeFormatado();
+    html += "</span>";
+
+    html += "</div>";
+
+    html += R"rawliteral(
+
+</body>
+
+</html>
+
+)rawliteral";
+
+    return html;
+}
